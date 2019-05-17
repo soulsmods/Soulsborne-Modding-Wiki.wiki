@@ -2,7 +2,7 @@ Each character's `anibnd` file contains one or more TAE files which govern the s
 
   * i-frames
   * parry windows
-  * applying an "SpEffect" (special temporary statuses such as ring effects, poisoning, buffs, AI triggers, etc)
+  * applying a "SpEffect" (special temporary statuses such as ring effects, poisoning, buffs, AI triggers, etc)
   * allowing animation cancelling
   * forcing death
   * creating "SFX" (particle effects)
@@ -16,9 +16,6 @@ Each character's `anibnd` file contains one or more TAE files which govern the s
   * shaking the camera (e.g. Smough's footsteps)
   * playing additional animation layers (e.g. all of Gwyn's animations have events to play his clothes-blowing-in-wind animation layer)
   * **many more that we haven't even figured out yet!**
-
-
-
 
 ## Tools
 

@@ -21,7 +21,7 @@ In other words, together bnd and dcx files can be thought of analogous to zip fi
 Once unpacking a game, you will see the following structure for the game's files (except for DS2, which has some differences):
 ### **chr/**
 Archives for characters and all their models and animations. Characters include the player (c0000), enemies, bosses, NPCs, and even interactables such as the bonfire. Each character is identified by a unique ID in the form of cXXXX.
- * The `cXXXX.anibnd` archives contain the animation files and their corresponding [TAE files](https://github.com/soulsmods/Soulsborne-Modding-Wiki/wiki/TAE-Files), which govern the specific events that occur during animations. Sound effects, i-frames, parry windows, motion blur, and more are all controlled via TAE files.
+ * The `cXXXX.anibnd` archives contain the Havok animation files (HKX) and their corresponding [TAE files](https://github.com/soulsmods/Soulsborne-Modding-Wiki/wiki/TAE-Files), which govern the specific events that occur during animations. Sound effects, i-frames, parry windows, motion blur, and more are all controlled via TAE files.
  * [DS1 character list](https://gist.github.com/Meowmaritus/434414129beb1eab2dc893bb0fcab1e4) by Meowmaritus
 ### **obj/**
 Archives for objects. Objects are mostly static small things that can be placed in the map. They may have collision, may have simple animations, or may have simple triggerable actions (called object actions or ObjActs). Objects include breakable pots, doors, elevators, and other decorations. Objects are itentified by a 4 (6 in DS3/BB) digit identifier in the form of oXXXX.

@@ -1,4 +1,4 @@
-Each character's `anibnd` file contains one or more TAE files which govern the specific events that occur during animations. A TAE file contains a list of animations, each of which contains a list of Time Action Events. These events have a `type` field which indicates the function to be performed at the specified time indices of the animation. Only some event types are fully understood, but they can be safely modified and rewritten without affecting the rest of the file. Some examples:
+Each character's `anibnd` file contains one or more TAE files which govern the specific events that occur during animations. A TAE file contains a list of animations, each of which contains a list of Time Action Events. These events have a `type` field which indicates the function to be performed at the specified time indices of the animation. Some examples:
 
   * i-frames
   * parry windows

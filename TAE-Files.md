@@ -19,7 +19,7 @@ Each character's ANIBND archive contains one or more TAE files which govern the 
 
 ## Tools
 
-[TAE-DX](https://github.com/Meowmaritus/TAE-DX) –– Editor for TAE files inside DS1/DSR `anibnd` packages.
+[TAE-DX](https://github.com/Meowmaritus/TAE-DX) –– Editor for TAE files inside DS1/DSR ANIBND packages.
 
-[MegaTAE](https://github.com/AinTunez/MegaTAE) –– Editor for TAE files inside DS3/Sekiro `anibnd` packages.
+[MegaTAE](https://github.com/AinTunez/MegaTAE) –– Editor for TAE files inside DS3/Sekiro ANIBND packages.
 

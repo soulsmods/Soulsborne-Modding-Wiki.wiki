@@ -10,3 +10,7 @@ struct Msg {
 };
 ```
 The data array is usually ~50% zeros so it should be obvious when you decrypted it correctly.
+
+The From server only handles the passive online features like messages, bloodstains etc. and some matchmaking stuff.
+
+This encryption is independent of the actual P2P messages and encryption.

@@ -19,5 +19,5 @@ Then the exit commands set the upper body animation back to -1 and unsets the "I
 
 EZState can be edited via [AinTunez's Zeditor](https://github.com/AinTunez/Zeditor/)  
 [Meowmaritus's DS1 c0000.esd Active States](https://gist.github.com/Meowmaritus/1a4e17a7562a10470290e44bd464cea0) is a partial list of each state in c0000.esd group 1 (attack specific esd)  
-To better understand the state structs check out [Meow's SoulsFormat Library for parsing ESD files](https://github.com/Meowmaritus/SoulsFormats/blob/ac189baa87099a5821d6af174495d27b635d8fa9/SoulsFormats/Formats/ESD/ESD.cs#L669)
-To understand the bytecode itself (unnecessary with current tools) check out https://gist.github.com/JKAnderson/e3fd38d4efd5f3350e13a613319b8bed
+To better understand the state structs check out [Meow's SoulsFormat Library for parsing ESD files](https://github.com/Meowmaritus/SoulsFormats/blob/ac189baa87099a5821d6af174495d27b635d8fa9/SoulsFormats/Formats/ESD/ESD.cs#L669)  
+To understand the bytecode itself (unnecessary with current tools) check out https://gist.github.com/JKAnderson/e3fd38d4efd5f3350e13a613319b8bed  

@@ -1,4 +1,4 @@
-FuncName | Arguments | Description
+> FuncName | Arguments | Description
 --- | --- | --- 
 ClassName_AiScriptGoalInfo | | 
 SetNormalGoal | | 
@@ -32,7 +32,7 @@ AddTopGoal | | 7
 AddTopGoal | | 8
 AddTopGoal | | 9
 GetTopGoal | | 
-SetAttackRequest | | 
+SetAttackRequest | int | 
 StartGuard | int | 
 EndGuard | no args | 
 StartDash | no args | 
@@ -129,16 +129,16 @@ IsFinishObAct | |
 ClearFinishObjAct | |
 ReserveObjAct | |
 KickEvent | |
-SetPosAngBy1stNearObjDmyId | |
-CalcGetNearestLadderActDmyIdByLadderObj | |
-GetLadderActState | |
+SetPosAngBy1stNearObjDmyId | int:ai, int |
+CalcGetNearestLadderActDmyIdByLadderObj | no args |
+GetLadderActState | enum:TARGET |
 IsLadderAct | |
-CanLadderGoalEnd | |
+CanLadderGoalEnd | no args |
 GetLadderDirMove | |
-IsChrAroundLadderEdge | |
+IsChrAroundLadderEdge | int, int |
 OnStartLadderGoal | |
 OnUpdateLadderGoal | |
-OnEndLadderGoal | |
+OnEndLadderGoal | no args |
 SetAllowTriggerNearObjAct | |
 ChkNearCorpsePos | |
 ChkNearLowHpFriend | |
@@ -234,8 +234,8 @@ IsInsideBattleArea | |
 IsTargetOutOfRangeInterruptSlot | |
 IsTargetOutOfAngleInterruptSlot | |
 GetTargetApproachSpeed | |
-IsNpcPlayer | |
-IsLocalPlayer | |
+IsNpcPlayer | no args |
+IsLocalPlayer | no args |
 CannotMove | no args | returns byte
 IsRideEdgeFlag | |
 IsRideLargeSpaceFlag | |
@@ -359,7 +359,7 @@ SetTimerForTurnBeforeAtk | |
 SetNumber | | 
 AddGoalScopedTeamRecord | | 
 AdjustDisplacement | | 
-AddLifeParentSubGoal | | 
+AddLifeParentSubGoal | float | 
 SetEnableComboAttackCancel | | 
 SetFailedEndOption | | 
 SetTargetRange | | 

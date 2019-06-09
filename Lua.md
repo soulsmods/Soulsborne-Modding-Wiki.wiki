@@ -1,4 +1,4 @@
-> FuncName | Arguments | Description
+FuncName | Arguments | Description
 --- | --- | --- 
 ClassName_AiScriptGoalInfo | | 
 SetNormalGoal | | 

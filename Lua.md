@@ -1,10 +1,10 @@
 FuncName | Arguments | Description
 --- | --- | --- 
 ClassName_AiScriptGoalInfo | | 
-SetNormalGoal | | 
+SetNormalGoal | no args | 
 SetTableGoal | | 
 ClassName_AiScriptLogicInfo | | 
-SetNormalLogic | | 
+SetNormalLogic | no args | 
 SetTableLogic | | 
 ClassName_AiDebugFunc | | 
 IsBehaviorTAEFlag | | 
@@ -113,7 +113,7 @@ SetUserInterupt | |
 Replaning | |
 ChangeWeapon | |
 ChangeEquipMagic | |
-ChangeEquipItem | |
+ChangeEquipItem | int(goal:GetParam(0)) |
 AddFriendAttackedTarget | |
 ShiftCurrTargetBattleState | |
 SetAIFixedMoveTarget | |
@@ -140,7 +140,7 @@ OnStartLadderGoal | |
 OnUpdateLadderGoal | |
 OnEndLadderGoal | no args |
 SetAllowTriggerNearObjAct | |
-ChkNearCorpsePos | |
+ChkNearCorpsePos | int |
 ChkNearLowHpFriend | |
 GetTeamType | enum:TARGET | 
 SetMoveLROnly | |
@@ -165,7 +165,7 @@ GetSp | enum:TARGET |
 GetMp | enum:TARGET |
 GetHp | enum:TARGET |
 GetHpRate | enum:TARGET |
-GetDist | enum:TARGET |
+GetDist | enum:TARGET or enum:POINT |
 GetOriginDist | enum:TARGET |
 GetDistY | |
 GetDistYSigned | |
@@ -183,7 +183,7 @@ IsEnableComboAttack | no args |
 IsEnableCancelMove | no args | 
 IsEnableCancelStep | no args | 
 IsEnableCancelAttack | no args | 
-GetAttackPassedTime | | 
+GetAttackPassedTime | int:AnimationId | 
 IsFinishAttackCoolTime | |
 GetRemainingAttackCoolTime | |
 StartAttackPassedTimer | |
@@ -216,7 +216,7 @@ GetNumber | int:index[0-63] |
 GetStringIndexedNumber | |
 GetStringIndexedArray | |
 GetNumFriend | |
-GetEventRequest | |
+GetEventRequest | no args |
 GetEventRequest | |
 IsEventRequestReceived | |
 GetTeamRecordCount | |
@@ -300,8 +300,8 @@ DbgAutoRemo_ResetWaitCommand | |
 DbgAutoRemo_GetWaitCommandTime | |
 SetNonBattleWalkAroundMode | |
 DecideWalkAroundPos | |
-ChangeWalkAroundFreePoint | |
-BeginWalkAroundFree | |
+ChangeWalkAroundFreePoint | no args |
+BeginWalkAroundFree | no args |
 EndWalkAroundFree | |
 Debug | no args | ptr + 0x10
 RegisterTriggerRegion | |
@@ -327,14 +327,14 @@ GetParam | |
 IsExistParam | | 
 GetLife | | 
 GetTimer | | 
-IsFinishTimer | | 
+IsFinishTimer | int:TimerIndex | 
 IsFinishTimerForTurnBeforeAtk | | 
 GetNumber | | 
 GetLastResult | | 
 GetLastSubGoalResult | | 
-GetSubGoalNum | | 
+GetSubGoalNum | no args | 
 GetBattleGoalId | | 
-IsInterruptSubGoalChanged | | 
+IsInterruptSubGoalChanged | no args | 
 GetLatestAddGoalFunc | | 
 AddSubGoal | | 
 AddSubGoal | | 

@@ -34,26 +34,26 @@ AddTopGoal | | 9
 GetTopGoal | | 
 SetAttackRequest | | 
 StartGuard | int | 
-EndGuard | | no args
-StartDash | | no args
-EndDash | | no args
+EndGuard | no args | 
+StartDash | no args | 
+EndDash | no args | 
 SetEnableEndureCancel_forGoal | | 
 ClearEnableEndureCancel_forGoal | | 
 SetEnableStabCounterCancel_forGoal | | 
 ClearEnableStabCounterCancel_forGoal | | 
-MoveTo | Enum:TARGET, Enum:AI_DIR_TYPE | 
+MoveTo | enum:TARGET, enum:AI_DIR_TYPE | 
 MoveToEventPoint | int:EventEntityId | 
-FollowPath | float, Enum:AI_DIR_TYPE, float | 
-FollowPath | float, Enum:AI_DIR_TYPE, float, bool, float | 
+FollowPath | float, enum:AI_DIR_TYPE, float | 
+FollowPath | float, enum:AI_DIR_TYPE, float, bool, float | 
 FollowPathToPoint | | 
 CheckDoesExistPath | | 
-SetEnableUsePath | | no args
+SetEnableUsePath | no args | 
 TurnTo | int | 
 GetRandam_Float | float:Start, float:end | 
 GetRandam_Int | int:Start, int:End | 
 SetTimer | int[0-10], float | 
 SetNumber | int[0-63], float | 
-SetStringIndexedNumber | | 
+SetStringIndexedNumber | string, float | 
 SetStringIndexedArray | | 
 AddTeamRecord | | 
 AddTeamTimeRecord | | 
@@ -87,7 +87,7 @@ DeleteObserve | |
 IsInsideObserve | |
 IsInsideTarget | |
 IsInsideTargetEx | |
-IsInsideTarget_overload1 | |
+IsInsideTarget | |
 IsInsideTargetRegion | |
 GetToTargetAngle | |
 GetRelativeAngleFromTarget | |
@@ -142,7 +142,7 @@ OnEndLadderGoal | |
 SetAllowTriggerNearObjAct | |
 ChkNearCorpsePos | |
 ChkNearLowHpFriend | |
-GetTeamType | |
+GetTeamType | enum:TARGET | 
 SetMoveLROnly | |
 SetTurnReferenceDirection | |
 CheckTurnAngleDiff | |
@@ -153,37 +153,37 @@ GetActTypeOnFailedPathEnd | |
 RequestParallelMove | |
 SetPassiveMoveModifier | |
 SetEnableInterrupt_LookedTarget | |
-Mod | |
+Mod | int, int | returns weird value
 IsArrived | |
 GetPathResult | |
 HasPathResult | |
 LastPathFindingIsFailed | |
 IsLookToTarget | |
-IsLookToTarget_overload1 | |
-IsLookToTarget_overload2 | |
-GetSp | |
-GetMp | |
-GetHp | |
-GetHpRate | |
-GetDist | |
-GetOriginDist | |
+IsLookToTarget | |
+IsLookToTarget | |
+GetSp | enum:TARGET |
+GetMp | enum:TARGET |
+GetHp | enum:TARGET |
+GetHpRate | enum:TARGET |
+GetDist | enum:TARGET |
+GetOriginDist | enum:TARGET |
 GetDistY | |
 GetDistYSigned | |
 GetDistXZ | |
 GetDist_Point | |
 GetDistAtoB | |
-GetDistParam | |
-GetMapHitRadius | |
-GetChrHitRadius | |
-GetMyBlockID | |
-IsFinishAttack | |
-IsStartAttack | |
-IsHitAttack | |
-IsEnableComboAttack | |
-IsEnableCancelMove | |
-IsEnableCancelStep | |
-IsEnableCancelAttack | |
-GetAttackPassedTime | |
+GetDistParam | enum:DIST |
+GetMapHitRadius | enum:TARGET |
+GetChrHitRadius | enum:TARGET |
+GetMyBlockID | enum:TARGET |
+IsFinishAttack | no args | 
+IsStartAttack | no args | 
+IsHitAttack | no args | 
+IsEnableComboAttack | no args | 
+IsEnableCancelMove | no args | 
+IsEnableCancelStep | no args | 
+IsEnableCancelAttack | no args | 
+GetAttackPassedTime | | 
 IsFinishAttackCoolTime | |
 GetRemainingAttackCoolTime | |
 StartAttackPassedTimer | |
@@ -192,13 +192,13 @@ EvaluateAttackRangeH | |
 IsOptimalAttackRangeV | |
 IsOptimalAttackDist | |
 EvaluateAttackDist | |
-IsSearchTarget | |
-IsInterrupt  | |
-IsTargetGuard | |
-IsBothHandMode | |
-HasParalysis | |
-HasSpecialEffectAttribute | |
-HasSpecialEffectId | |
+IsSearchTarget | enum:TARGET |
+IsInterupt | enum:INTERUPT |
+IsTargetGuard | enum:TARGET |
+IsBothHandMode | enum:TARGET |
+HasParalysis | enum:TARGET |
+HasSpecialEffectAttribute | enum:TARGET, enum:SP_EFFECT_TYPE |
+HasSpecialEffectId | enum:TARGET, int:SpEffectId |
 IsSleepSpecialEffectId | |
 AddObserveSpecialEffectAttribute | |
 DeleteObserveSpecialEffectAttribute | |
@@ -212,12 +212,12 @@ IsFinishTimer | |
 StartIdTimer | |
 StartIdTimerSpecifyTime | |
 GetIdTimer | |
-GetNumber | |
+GetNumber | int:index[0-63] |
 GetStringIndexedNumber | |
 GetStringIndexedArray | |
 GetNumFriend | |
 GetEventRequest | |
-GetEventRequest_overload1 | |
+GetEventRequest | |
 IsEventRequestReceived | |
 GetTeamRecordCount | |
 IsExistTeamRecord | |
@@ -236,7 +236,7 @@ IsTargetOutOfAngleInterruptSlot | |
 GetTargetApproachSpeed | |
 IsNpcPlayer | |
 IsLocalPlayer | |
-CannotMove | |
+CannotMove | no args | returns byte
 IsRideEdgeFlag | |
 IsRideLargeSpaceFlag | |
 IsHoleFlag | |
@@ -249,15 +249,15 @@ GetChangeBattleStateCount | |
 GetCurrTargetState | |
 GetPrevTargetState | |
 IsExecChangeStateAction | |
-GetChangeStateActionType | |
-GetChangeStateActionParam | |
-GetExcelParam | |
-GetNpcThinkParamID | |
+GetChangeStateActionType | no args | returns 0
+GetChangeStateActionParam | no args | returns 0
+GetExcelParam | enum:AI_EXCEL_THINK_PARAM_TYPE |
+GetNpcThinkParamID | no args | 
 IsFlying | |
 IsLanding | |
 RequestChangeFlyingState | |
-IsTouchBreakableObject | |
-GetEquipWeaponIndex | |
+IsTouchBreakableObject | no args |
+GetEquipWeaponIndex | enum:ARM |
 GetEquipMagicIndex | |
 GetCurrTargetType | |
 IsVisibleCurrTarget | |
@@ -283,11 +283,11 @@ GetDamageLastFrame | |
 HasTopSubgoal | |
 HasGoal | |
 IsActiveGoal | |
-SetIsForceBattleGoal | |
-IsForceBattleGoal | |
-ClearForceBattleGoal | |
-DoAdmirer_ThinkAttr | |
-DoAdmirer_ThinkAttr_ | |
+SetIsForceBattleGoal | no args | 
+IsForceBattleGoal | no args |
+ClearForceBattleGoal | no args |
+DoAdmirer_ThinkAttr | no args | returns bool
+DoAdmirer_ThinkAttr_ | no args | returns bool
 GetPartsDmg | |
 GetAnimIdOffset | |
 IsThrowing | |
@@ -303,7 +303,7 @@ DecideWalkAroundPos | |
 ChangeWalkAroundFreePoint | |
 BeginWalkAroundFree | |
 EndWalkAroundFree | |
-Debug | |
+Debug | no args | ptr + 0x10
 RegisterTriggerRegion | |
 RegisterTriggerRegionCylinder | |
 RegisterTriggerRegionObserver | |
@@ -337,22 +337,22 @@ GetBattleGoalId | |
 IsInterruptSubGoalChanged | | 
 GetLatestAddGoalFunc | | 
 AddSubGoal | | 
-AddSubGoal_overload1 | | 
-AddSubGoal_overload2 | | 
-AddSubGoal_overload3 | | 
-AddSubGoal_overload4 | | 
-AddSubGoal_overload5 | | 
-AddSubGoal_overload6 | | 
-AddSubGoal_overload7 | | 
-AddSubGoal_overload8 | | 
-AddSubGoal_overload9 | | 
-AddSubGoal_overload10 | | 
-AddSubGoal_overload11 | | 
-AddSubGoal_overload12 | | 
-AddSubGoal_overload13 | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
+AddSubGoal | | 
 AddSubGoal_Front | | 
 UpdateSubGoal | | 
-ClearSubGoal | | 
+ClearSubGoal | no args | 
 ClearSeriesSubGoal | | 
 SetTimer | | 
 SetTimerForTurnBeforeAtk | | 
@@ -363,11 +363,11 @@ AddLifeParentSubGoal | |
 SetEnableComboAttackCancel | | 
 SetFailedEndOption | | 
 SetTargetRange | | 
-SetTargetRange_overload | | 
+SetTargetRange | | 
 SetTargetOriginRange | | 
-SetTargetOriginRange_overload | | 
+SetTargetOriginRange | | 
 SetTargetAngle | | 
-SetTargetAngle_overload | | 
+SetTargetAngle | | 
 SetLifeEndSuccess | | 
 TimingSetNumber | | 
 TimingSetTimer | | 
@@ -379,28 +379,28 @@ ClassName_AiPlatoonFunc | |
 GetMemberNum | | 
 GetMemberAi | | 
 SendCommand | | 
-SendCommand_overload1 | | 
-SendCommand_overload2 | | 
-SendCommand_overload3 | | 
-SendCommand_overload4 | | 
-SendCommand_overload5 | | 
-SendCommand_overload6 | | 
-SendCommand_overload7 | | 
-SendCommand_overload8 | | 
+SendCommand | | 
+SendCommand | | 
+SendCommand | | 
+SendCommand | | 
+SendCommand | | 
+SendCommand | | 
+SendCommand | | 
+SendCommand | | 
 SendCommandAll | | 
-SendCommandAll_overload1 | | 
-SendCommandAll_overload2 | | 
-SendCommandAll_overload3 | | 
-SendCommandAll_overload4 | | 
-SendCommandAll_overload5 | | 
-SendCommandAll_overload6 | | 
-SendCommandAll_overload7 | | 
-SendCommandAll_overload8 | | 
+SendCommandAll | | 
+SendCommandAll | | 
+SendCommandAll | | 
+SendCommandAll | | 
+SendCommandAll | | 
+SendCommandAll | | 
+SendCommandAll | | 
+SendCommandAll | | 
 SetFormationType | | 
 SetFormationParam | | 
-SetFormationParam_overload1 | | 
-SetFormationParam_overload2 | | 
-SetFormationParam_overload3 | | 
+SetFormationParam | | 
+SetFormationParam | | 
+SetFormationParam | | 
 SetBaseMoveRate | | 
 SetMoveRate | | 
 SetEnablePlatoonMove | | 

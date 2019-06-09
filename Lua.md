@@ -1,4 +1,3 @@
-FuncList : AiScriptGoalInfo
 FuncName | Arguments | Description
 --- | --- | --- 
 SetNormalGoal | | 

@@ -4,11 +4,11 @@ For a starting point from file structure and tools, see [game engine overview](h
 
 ## A
 
-Action button - an in-game text prompt to interact with some object or character. This may either come from emevd waiting to interact with some specific region/object or from an ESD prompt. In DS3 onwards there is a param for it.
+Action button - an in-game text prompt to interact with some object or character. This may either come from emevd waiting to interact with some specific region/object/objact or from an ESD prompt. In DS3 onwards there is a param for it.
 
 Animation - mesh or skeleton positions for game entities, with frame-keyed events added with TAE annotations. All animations have unique ids, and may be layered on top of each other, as managed by behavior files. Examples include sitting at a bonfire, using a weapon R1 attack, taking damage, rolling, a door being opened, and an elevator moving.
 
-Area - the displayed name of an area, which pops up when you step on a collision marking the boundary. Maps will often contain multiple areas, and areas may occasionally be split across maps.
+Area - the displayed name of an area, which pops up when you step on a collision marking the boundary. Maps will often contain multiple display names.
 
 Attack - an action taken by a character, including the player, which can apply damage and/or effects. This is a type of behavior.
 
@@ -100,7 +100,7 @@ Map part - like an object but bigger. Not to be confused with parts. These usual
 
 Material (items) - a list of items which can be exchanged for upgrades. In Souls games these define the number and type of titanite shards to increase weapon level. These can also be used with shops, like with DS3 boss weapon transposition and Sekiro skill/prosthetic trees and Sekiro carp scale shops.
 
-MSB - a format for map files, with position and some configuration of everything which exists in the game world. Many of these things have entity ids, which allows in-game scripts to interact with them by id. DSTools is a relatively user-friendly tool for viewing and editing them.
+MSB - a format for map files, with position and some configuration of everything which exists in the game world. Many of these things have entity ids, which allows in-game scripts to interact with things by id. MSB names so far are structured like m30_01_00_00, with the first two numbers as a unique area and block id, and the last digit sometimes incrementing for different versions. DSTools is a relatively user-friendly tool for viewing and editing them.
 
 Music - implemented as boxed regions in MSB where the music is active which can be enabled/disabled. These reference a sound file by id in FSB.
 
@@ -136,7 +136,7 @@ Region (MSB) - a point or rectangular box in MSB which may have an entity id. Th
 
 ## S
 
-Shop - a static list of items which can be purchased from an NPC. Shop params define an id per sell slot, and shop menus can be opened for all params in some range with an ESD command. Items will only show up in shops if they are sellable, which means that the item's param has a default sell price. Shop lineups can have prices overriding the default and QWC flags for when the item shows up in the shop. It also includes the quantity being sold: -1 for infinite items, or the quantity plus an event flag otherwise. The flag is the base of an event value storing how many items have been sold - on/off in the case of quantity of 1.
+Shop - a static list of items which can be purchased from an NPC. Shop params define an id per sell slot, and shop menus can be opened for all params in some range with an ESD command. Items will only show up in shops if they are purchasable by the player, which means that the item's param has a default buy price. Shop lineups can have prices overriding the default and QWC flags for when the item shows up in the shop. It also includes the quantity being sold: -1 for infinite items, or the quantity plus an event flag otherwise. The flag is the base of an event value storing how many items have been sold - on/off in the case of quantity of 1.
 
 SFX - a cosmetic visual effect. These can be spawned at fixed points in the map, on the player or enemies with speffects, or attached to weapons (e.g. resins) or bullets with TAE.
 

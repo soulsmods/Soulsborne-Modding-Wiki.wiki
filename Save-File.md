@@ -50,6 +50,6 @@ struct SaveFile {
     SaveFileHeader header;
     SaveSlotHeader save_headers[11];
     SaveSlotTitle save_titles[11];
-    SaveEntry saves[11]; //one of these is unused and stores the menu information
+    SaveEntry saves[11]; //the 10th of these stores the menu information
 }
 ```

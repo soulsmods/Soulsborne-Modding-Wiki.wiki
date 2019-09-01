@@ -3,26 +3,7 @@ Dark Souls Remaster uses AES-encrypted save files. Basic unpacker is at [Dark-So
 Structure is
 
 ```
-struct SaveSlotHeader {
-    const uint32_t const32b_0 = 0x00000050;
-    const uint32_t const32b_1 = 0xFFFFFFFF;
-    const uint32_t slot_size = 0x060030; // Size of save slot (not including 12 trailing 0 bytes)
-    const uint32_t const32b_2 = 0x00000000;
-    uint32_t offset = 0; // Offset (from start of file) of save slot struct. The header's size (0x2C0)
-    uint32_t title_offset = 0; // Offset of title string (not the same as character name)
-    const uint32_t padding_size = 0x00000000; // Length of trailing padding between the current slot and the following slot
-    const uint32_t const32b_3 = 0x00000000;
-}
-
-struct SaveSlotTitle {
-    wchar_t prefix[9] = { L'U', L'S', L'E', L'R', L'_', L'D', L'A', L'T', L'A' };
-    wchar_t index[3] = { L'0', L'0', L'0' };
-    wchar_t terminator = 0;
-}
-
 struct SaveEntry {
-    SaveSlotHeader entry_header;
-    SaveSlotTitle entry_title;
     uint8_t Encyption_IV[16];
     //everything after this is encrypted with the const file key and the randomly generated iv
     uint8_t CHECKSUM_HEADER[16];
@@ -48,8 +29,27 @@ struct SaveFileHeader {
     const uint8_t padding[12] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 }
 
+struct SaveSlotHeader {
+    const uint32_t const32b_0 = 0x00000050;
+    const uint32_t const32b_1 = 0xFFFFFFFF;
+    const uint32_t slot_size = 0x060030; // Size of save slot (not including 12 trailing 0 bytes)
+    const uint32_t const32b_2 = 0x00000000;
+    uint32_t offset = 0; // Offset (from start of file) of save slot struct. The header's size (0x2C0)
+    uint32_t title_offset = 0; // Offset of title string (not the same as character name)
+    const uint32_t padding_size = 0x00000000; // Length of trailing padding between the current slot and the following slot
+    const uint32_t const32b_3 = 0x00000000;
+}
+
+struct SaveSlotTitle {
+    wchar_t prefix[9] = { L'U', L'S', L'E', L'R', L'_', L'D', L'A', L'T', L'A' };
+    wchar_t index[3] = { L'0', L'0', L'0' };
+    wchar_t terminator = 0;
+}
+
 struct SaveFile {
     SaveFileHeader header;
+    SaveSlotHeader save_headers[11];
+    SaveSlotTitle save_titles[11];
     SaveEntry saves[11]; //one of these is unused and stores the menu information
 }
 ```

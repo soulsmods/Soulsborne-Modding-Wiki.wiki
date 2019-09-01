@@ -7,8 +7,8 @@ struct SaveEntry {
     uint8_t Encyption_IV[16];
     //everything after this is encrypted with the const file key and the randomly generated iv
     uint8_t CHECKSUM_HEADER[16];
-    uint32_t remaining_size_of_save_slot; //each slot is 0x060030 bytes, minus the IV and Checksum and footer
-    uint8_t unknown_save_details[0x60000]; //this is the actual save file info. Format unknown
+    uint32_t remaining_size_of_save_slot; //each slot is 0x060030 bytes, minus the IV and Checksum and Footer
+    uint8_t unknown_save_details[0x5FFFC]; //this is the actual save file info. Format unknown
     uint8_t FOOTER_PADDING[16];
 }
 

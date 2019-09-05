@@ -4,13 +4,13 @@ For a starting point from file structure and tools, see [game engine overview](h
 
 ## A
 
-Action button - an in-game text prompt to interact with some object or character. This may either come from emevd waiting to interact with some specific region/object/objact or from an ESD prompt. In DS3 onwards there is a param for it.
+Action button - an in-game text prompt to interact with some object. This may come from emevd waiting to interact with some specific region/object, or built in with ObjActs. In DS3 onwards there is a param for it. Alternatively, such prompts can be created with a combination of ESD and params, when there is dialogue/menuing involved after the prompt.
 
 Animation - mesh or skeleton positions for game entities, with frame-keyed events added with TAE annotations. All animations have unique ids, and may be layered on top of each other, as managed by behavior files. Examples include sitting at a bonfire, using a weapon R1 attack, taking damage, rolling, a door being opened, and an elevator moving.
 
 Area - the displayed name of an area, which pops up when you step on a collision marking the boundary. Maps will often contain multiple display names.
 
-Attack - an action taken by a character, including the player, which can apply damage and/or effects. This is a type of behavior.
+Attack - an action taken by a character, including the player, which can apply damage and/or effects along with animation(s). This is a type of behavior.
 
 ## B
 
@@ -58,11 +58,11 @@ Entity id - a numerical identifier for any object, enemy, NPC, spawn point, map 
 
 Event (EMEVD) - a group of instructions which execute from top to bottom, identified by a numerical id. This is like a function which can be called. Event 50 always runs first (preconstructor), then event 0 (constructor). These events in turn initialize all other events in the file. Most events start with instructions which allow the event to lay dormant until some condition is met - for some event flag to turn on, or some enemy to be killed. Some events can be initialized multiple times with different parameters, and all such invocations run in parallel. While events always execute instructions in order, they may skip instructions, end early, or restart themselves. Events can be classified as automatically restarting on bonfire rest. And of course, all events start new after quitting and reloading the game.
 
-Event (MSB) - miscellaneous map data in the MapStudio format. They usually refer to other entities in the map to associate them with some param; some of these also have positions. Notably ObjAct and treasure are defined in this way.
+Event (MSB) - miscellaneous map data in the MapStudio format. They usually refer to other entities in the map to associate them with some param. Notably ObjAct and treasure are defined in this way.
 
 Event flag - a numerical identifier with an on/off value. These are used extensively for game world state. For example, in DS3, flag 9314 is used for Aldrich being killed. Flag 53100010 is used for whether the settlement bone shard has been picked up. Flag 13700003 is used for whether the Anor Londo bonfire has been reached. The first is done from emevd, and the latter two are configured in params. Only certain ranges of flags are persistently saved - this is hardcoded in the exe. Any flag ending in 5xxx is never saved. One final place event flags come from is events themselves - when an event ends, either explicitly or from executing its final instruction, a flag is turned on for that event id. If an event is instantiated multiple times in different slots, event id + slot number is used instead.
 
-Event value - an emevd feature for encoding a small unsigned integer in event flags. If n flags are used to store a value, 2^n - 1 possible values can be stored, with the least significant bit first. These are pretty finicky and only work for some hardcoded bit lengths, and seemingly cannot be used with e.g. shop quantity flags despite using the same format.
+Event value - an emevd feature for encoding a small unsigned integer in event flags. If n flags are used to store a value, 2^n possible values can be stored, with the least significant bit first. These are pretty finicky and only work for some hardcoded bit lengths, and seemingly cannot be used with e.g. shop quantity flags despite using the same format.
 
 ## F
 
@@ -80,9 +80,9 @@ GParam - or graphics param. A config format for per-map draw params from DS2 onw
 
 ## I
 
-Item - are part of a player's inventory. Some are key items, and are just used for progressing the game with EMEVD/ESD. Others can be equipped and used. The four main categories are weapons (skills and prosthetics in Sekiro), armor/protectors, rings/accessories (runes in Bloodborne), and goods (key items/consumables mainly). Each category has a param defining the item and how it can be used - `EquipParam<Type>`. Items are referred to by type and id in EMEVD, ESD, item lots, and shop params. Each item type has a corresponding FMG for the name, short description, and full description by item id. Item textures are also keyed by item ids. For the most part, it is easy to add new items by copying existing param rows.
+Item - are part of a player's inventory. Some are key items, and are just used for progressing the game with EMEVD/ESD. Others can be equipped and used. The four main categories are weapons (skills and prosthetics in Sekiro), armor/protectors, rings/accessories (runes in Bloodborne), and goods (key items/consumables mainly). Each category has a param defining each item and how it can be used, the EquipParams. Items are referred to by type and id in EMEVD, ESD, item lots, and shop params. Each item type has a corresponding FMG for the name, short description, and full description by item id. Item textures are also keyed by item ids. For the most part, it is easy to add new items by copying existing param rows.
 
-Item lot - these are activated to give the player an item. They are used for items found in the world via treasures, drops by bosses, % drops by enemies, and items given by NPCs in dialogue - basically everything except for shops and special weapon upgrade menus. Each lot can drop some predetermined quantity of one item. % drops are implemented using multiple listed items with different base points weights. One-time drops are implemented using event flags, where the event flag is item lot id + 50000000 - if an item lot's event flag is set, it will silently not drop anything. Multiple items per drop are also possible - whenever item lot n drops, item lot n+1 will drop if it exists, and n+2 and so on. Sekiro also has a mechanism where item lot n+10 .. n+40 can drop for some items depending on game progress and Bell Demon usage.
+Item lot - these are activated to give the player an item. They are used for items found in the world via treasures, drops by bosses, % drops by enemies, and items given by NPCs in dialogue - basically everything except for shops and special weapon upgrade menus. Each lot can drop some predetermined quantity of one item. % drops are implemented using multiple listed items with different base points weights. One-time pickups are implemented using event flags, where the event flag is often item lot id + 50000000 - if an item lot's event flag is already set and it is activated, it will silently not drop anything. Multiple items per drop are also possible - whenever item lot n drops, item lot n+1 will drop if it exists, and n+2 and so on. Sekiro also has a mechanism where item lot n+10 .. n+40 can drop for some items depending on game progress and Bell Demon usage.
 
 ## J
 
@@ -116,7 +116,7 @@ NPC think - data for any chr in the game which points to which AI script is used
 
 ObjAct - a persistent change of object state, based on player interaction. For instance, opening doors and using levers.
 
-Object - usually static entities in a map which are not hardcoded map parts, named like o000500. Some of these can be destroyed in certain circumstances, as defined in object params. Emevd can be used to activate/deactive objects and force animations not already defined with ObjActs.
+Object - usually static entities in a map which are not hardcoded map parts, named like o000500. Some of these can be destroyed in certain circumstances, as defined in object params. Emevd can be used to activate/deactive objects and show animations/change states not already handled with with ObjActs.
 
 ## P
 
@@ -124,11 +124,11 @@ Params - usually refers to game params, which determine the behavior and propert
 
 Parts - used for equippable weapons/armor.
 
-Play region - a property of collisions in MSB which defines what can happen when the player stands on them. Some regions allow pvp invaders; others allow placing summon signs; others are for boss fights and will create unstable collisions, prevent reloading in the arena. Usually fog gates are put on play region boundaries while multiplayer is active.
+Play region - a property of collisions in MSB which defines what can happen when the player stands on them. Some regions allow pvp invaders; others allow placing summon signs; others are for boss fights and will create unstable collisions, prevent reloading in the arena. Usually fog gates are put on play region boundaries while multiplayer is active. In BB onward this is handled in params, but DS1 uses a special convention: positive play region id for pvp/coop areas, -1 for always unstable, -2 for stable with no invasions, and <-10 for conditionally stable regions, based on the value of the event flag at (region id)*-1 - 10.
 
 ## Q
 
-QWC - used for world tendency-based shops in DeS, and used for items conditionally showing up in shops (based on event flag) from BB onward. It is used quite heavily in DS3, where all items are in the Handmaid's shop from the start and only show up there depending on which ashes you hand in, in addition to tomes/scrolls for the other NPCs.
+QWC - used for world tendency-based shops in DeS. Some versions of param editors also use QWC id to mean event flags used to show/hide shop inventory (see shop event flags).
 
 ## R
 
@@ -136,25 +136,27 @@ Region (MSB) - a point or rectangular box in MSB which may have an entity id. Th
 
 ## S
 
-Shop - a static list of items which can be purchased from an NPC. Shop params define an id per sell slot, and shop menus can be opened for all params in some range with an ESD command. Items will only show up in shops if they are purchasable by the player, which means that the item's param has a default buy price. Shop lineups can have prices overriding the default and QWC flags for when the item shows up in the shop. It also includes the quantity being sold: -1 for infinite items, or the quantity plus an event flag otherwise. The flag is the base of an event value storing how many items have been sold - on/off in the case of quantity of 1.
+Shop - a static list of items which can be purchased from an NPC. Shop params define an id per sell slot, and shop menus can be opened for all params in some range with an ESD command. Items are only eligible for shops if the game considers them purchasable by the player - generally when the item's param entry has a default buy price. Shop lineups can have prices overriding the default and event flags for when the item shows up in the shop. The lineup also includes the quantity being sold: -1 for infinite items, or the quantity plus an event flag otherwise.
+
+Shop event flags - there are up to two of these per shop slot: to track whether a fixed-quantity shop item has been sold, in all games, and for items conditionally showing up in shops based on the event flag in BB onwards. Visibility flags are used quite heavily in DS3, where all items are in the Handmaid's shop from the start but only show up depending on which ashes you hand in. It's also used for tomes/scrolls for the other NPCs. The quantity event flag is the base of an event value storing how many items have been sold - on/off in the case of quantity of 1.
 
 SFX - a cosmetic visual effect. These can be spawned at fixed points in the map, on the player or enemies with speffects, or attached to weapons (e.g. resins) or bullets with TAE.
 
 Sound effects (SE) - usually a short sound. These can be used in many of the same circumstances as SFX, with a numerical id keying into a sound from FSB.
 
-Spawn point - can refer to a few different types of points in MSB. There are spawn points as MSB events, which are registered with bonfires and are where you respawn after homeward bone/death. The first such spawn point listed in an MSB is the default in an area, and the game can put you there after a generic 'warp to area' or if it doesn't know where else to put you. There are also MSB player entities which can be used as a target for warping without explicitly respawning. Finally, MSB point regions can be used as targets for post-cutscene warps if the area id is also provided.
+Spawn point - can refer to a few different types of points in MSB. There are MSB point regions specifically designated as spawn points, which are registered with bonfires and are where you respawn after homeward bone/death. The first such spawn point listed in an MSB is the default in an area, and the game can put you there after a generic 'warp to area' or if it doesn't know where else to put you. There are also MSB player entities which can be used as a target for warping without respawning. Finally, MSB event regions can be used as targets for post-cutscene warps if the area id is also provided.
 
 SpEffect - a status which causes some gameplay or cosmetic change in the player or enemies. These can be instantaneous, timed to some fixed amount, or indefinite. Speffects can be set and cleared from wearing equipment, using an item, being hit with an attack or bullet, from TAE, or from emevd. They may also have icons which show up near the HP bar. Gameplay changes can happen from various fields in speffect params. Many major speffects also include a stateinfo parameter.
 
-stateinfo - a status on player or enemies; the id acts like a special command for low-level behavior handlers to conditionally perform some action.
+stateinfo - the system for per-character state management tied in with Havok behavior files. Referenced in params/TAE to trigger a status on player or enemies; in that case, the id acts like a special command for low-level behavior handlers to conditionally perform some action.
 
 ## T
 
-[TAE](https://github.com/soulsmods/Soulsborne-Modding-Wiki/wiki/TAE-Files) - annotations on animation frames used to accomplish many things, such as sounds, sfx, and damage frames. Keyed by animation id per chr. See TAE.
+[TAE](https://github.com/soulsmods/Soulsborne-Modding-Wiki/wiki/TAE-Files) - annotations on animation frames used to accomplish many things, such as sounds, sfx, and damage frames. Keyed by animation id per chr.
 
 Talk - Character speech, prompted through ESD command. Talk ids are in talk param, which includes a reference to an FMG text id and to an FSB audio id.
 
-Throw parm - used for backstabs and ripostes
+Throw param - used for backstabs and ripostes
 
 Team type - defines other characters' alignment (in NPC and multiplayer) including who its AI will attack, who it can damage, and who it can take damage from. This is different from game to game - look at existing NPC params to determine the best team type for a new NPC.
 

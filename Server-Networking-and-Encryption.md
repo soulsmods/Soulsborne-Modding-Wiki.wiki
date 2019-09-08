@@ -13,4 +13,6 @@ The data array is usually ~50% zeros so it should be obvious when you decrypted 
 
 The From server only handles the passive online features like messages, bloodstains etc. and some matchmaking stuff.
 
+[https://google.github.io/flatbuffers/](https://google.github.io/flatbuffers/) is used for de/serialization.
+
 This encryption is independent of the actual P2P messages and encryption.

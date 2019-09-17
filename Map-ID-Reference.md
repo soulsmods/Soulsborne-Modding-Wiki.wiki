@@ -6,6 +6,14 @@ Each game area (represented by mAA, or the first part of the map id) has a set o
 Below is a reference of all the maps for all the Souls games:
 
 ## Demon's Souls
+* `m01`: The Nexus: **Stone Column**
+* `m02`: Boletarian Palace: **Imperial Castle (or King's Castle)**
+* `m03`: Shrine of Storms: **Old Fort**
+* `m04`: Tower of Latria: **Prison Fortress (or Jail Castle)**
+* `m05`: Valley of Defilement: **Filth (or Defilement)**
+* `m06`: Stonefang Tunnel: **Mineshaft (or Mining Gallery)**
+* `m07`: (Broken Archstone): **Northern Limit (or North Pole) (or Northern Boundary)**
+* `m08`: Tutorial: **Tutorial (Fort Entrance, Fort, and Lava)**
 
 ## Dark Souls I
 * `m10_00_00_00`: The Depths: **Castle Town 2**
@@ -67,3 +75,55 @@ Below is a reference of all the maps for all the Souls games:
 * `m50_36_00_00`: Entire Crown of the Old Iron King DLC: **Ash Map**
 * `m50_37_00_00`: Entire Crown of the Ivory King DLC: **Ice Map**
 * `m50_38_00_00`: Memory of Vendrick: **Memory of Vankrod (Note: This is Vendrick's internal name)**
+
+## Bloodborne
+* `m21_00_00_00`: Hunter's Dream: **Base**
+* `m21_01_00_00`: Abandoned Old Workshop: **Base (True Version)**
+* `m22_00_00_00`: Hemwick Charnel Lane: **Cemetary Town**
+* `m23_00_00_00`: Old Yharnam: **Ruins** 
+* `m24_00_00_00`: Cathedral Ward: **Cathedral City A**
+* `m24_01_00_00`: Central Yharnam, Iosefka's Clinic: **Cathedral City B**
+* `m24_02_00_00`: Upper Cathedral Ward, Healing Church Workshop, Altar of Despair: **Cathedral City C**
+* `m25_00_00_00`: Forsaken Castle Cainhurst: **Old Castle**
+* `m26_00_00_00`: Nightmare of Mensis: **Trap Road [*"Torappurōdo"*]**
+* `m27_00_00_00`: Forbidden Woods: **Forest**
+* `m28_00_00_00`: Yahar'gul, Unseen Village: **Road of Sacrifices**
+* `m29_XX_XX_XX`: (All Chalice Dungeons): **Dungeon**
+* `m32_00_00_00`: Byrgenwerth, Lecture Building, Moonside Lake: **University**
+* `m33_00_00_00`: Nightmare Frontier: **Hometown**
+* `m34_00_00_00`: Hunter's Nightmare: **DLC Cathedral City D**
+* `m35_00_00_00`: Research Hall: **DLC Clocktower**
+* `m36_00_00_00`: Fishing Hamlet: **DLC Fishing Village**
+
+## Dark Souls III
+* `m30_00_00_00`: High Wall of Lothric: **Eclipsed Royal Castle 1**                 
+* `m30_01_00_00`: Lothric Castle, Consumed King's Garden: **Eclipsed Royal Castle 2**
+* `m34_01_00_00`: Grand Archives: **Eclipsed Royal Castle 3**
+* `m31_00_00_00`: Undead Settlement: **Spire Town**
+* `m32_00_00_00`: Archdragon Peak: **Bridge**
+* `m33_00_00_00`: Road of Sacrifices, Farron Keep: **Poison Swamp Forest**
+* `m35_00_00_00`: Cathedral of the Deep: **Shrine Church**
+* `m37_00_00_00`: Irithyll of the Boreal Valley, Anor Londo: **Anor Ruins**
+* `m38_00_00_00`: Catacombs of Carthus, Smouldering Lake: **Dungeon**
+* `m39_00_00_00`: Irithyll Dungeon, Profaned Capital **Dungeon**
+* `m40_00_00_00`: Cemetary of Ash, Firelink Shrine, and Untended Graves: **Base**
+* `m41_00_00_00`: Kiln of the First Flame, Flameless Shrine: **Last Boss Area**
+* `m45_00_00_00`: Painted World of Ariandel: **DLC - Painting Realm**
+* `m46_00_00_00`: Arena - Grand Roof: **DLC - Arena 1 - Royal Castle 3**
+* `m47_00_00_00`: Arena - Kiln of Flame: **DLC - Arena 2 - Last Boss Area**
+* `m50_00_00_00`: Dreg Heap: **DLC - DLC2 First Half**
+* `m51_00_00_00`: The Ringed City: **DLC - DLC2 Second Half**
+* `m51_01_00_00`: Filianore's Rest: **DLC - DLC2 Second Half - Last Boss Area**
+* `m53_00_00_00`: Arena - Dragon Ruins: **DLC - Arena 3**
+* `m54_00_00_00`: Arena - Round Plaza: **DLC - Arena 4**
+
+## Sekiro
+* `m10_00_00_00`: Hirata Estate
+* `m11_00_00_00`: Ashina Outskirts
+* `m11_01_00_00`: Ashina Castle
+* `m11_02_00_00`: Ashina Reservoir
+* `m13_00_00_00`: Abandoned Dungeon
+* `m15_00_00_00`: Mibu Village
+* `m17_00_00_00`: Sunken Valley
+* `m20_00_00_00`: Senpou Temple, Mt. Kongo
+* `m25_00_00_00`: Fountainhead Palace

@@ -1,4 +1,3 @@
-# Map ID Reference
 In all the games, maps are assigned 4 byte IDs which are referenced in the files. These IDs are also in the form of mAA_BB_CC_DD, where AA represents the "area", BB represents the "block", "CC" is always 00 with the exception of Bloodborne's chalice dungeons, and "DD" is used for some game specific variations of specific maps (i.e. Bloodborne time of day or in DS1 is used to differentiate between DLC and non-DLC versions of Darkroot Garden).
 
 Each game area (represented by mAA, or the first part of the map id) has a set of assets (pretty much all textures) that are shared by all the blocks in the area (i.e. m30_00_00_00 and m30_01_00_00 share textures). Each block, which belongs to an area, has unique 3D models, collisions, navmeshes, lights, and scripts. Each individual map has an "MSB" file, which defines the actual map layout and enemy placement for most of the games.

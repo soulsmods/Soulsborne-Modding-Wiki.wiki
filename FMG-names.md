@@ -6,14 +6,40 @@ Below is a quick overview for which files contain what. If you can't find what y
 
 ## DS1
 
-In DS1, all messages are in subdirectories of msg, like msg\ENGLISH. All item names and descriptions are in item.msgbnd.dcx, plus things like spell names, area title names, and NPC/enemy names. Most everything else is in menu.msgbnd.dcx, which can be unpacked with Yabber. Most names are in English and fairly self-explanatory. The main non-obvious files are
+In DS1, all messages are in subdirectories of msg, like msg\ENGLISH. All item names and descriptions are in item.msgbnd.dcx, plus things like spell names, area title names, and NPC/enemy names. Most everything else is in menu.msgbnd.dcx, which can be unpacked with Yabber.
+
+In PTDE, FMG file names are in Japanese:
 
 | Archive | File name | Description |
 | --- | --- | -- |
+| item | NPC名 | NPC names |
+| item | アイテムうんちく | Goods long descriptions |
+| item | アイテム名 | Goods names |
+| item | アイテム説明 | Goods short descriptions |
+| item | アクセサリうんちく | Accessory long descriptions |
+| item | アクセサリ名 | Accessory names |
+| item | アクセサリ説明 | Accessory short descriptions |
+| item | 武器うんちく | Weapon long descriptions |
+| item | 武器名 | Weapon names |
+| item | 防具うんちく | Armor long descriptions |
+| item | 防具名 | Armor names |
+| item | 魔法うんちく | Magic long descriptions |
+| item | 魔法名 | Magic names |
+| item | 魔法説明 | Magic short descriptions |
+| item | 地名 | Area names |
+| menu | メニューその他 | Short menu text, including starting classes |
+| menu | イベントテキスト | In-game prompts and NPC menu text |
+| menu | 会話 | NPC dialogue |
+| menu | 血文字 | Soapstone guidance messages |
+
+In Remastered, most names are in English and fairly self-explanatory. The main non-obvious files are
+
+| Archive | File name | Description |
+| --- | --- | -- |
+| menu | Blood_writing_ | Soapstone guidance messages |
 | menu | Conversation_ | NPC dialogue |
 | menu | Event_ | In-game prompts and NPC menu text |
-| menu | Blood_writing_ | Soapstone guidance messages |
-| menu | Menu_others | Character creation messages |
+| menu | Menu_others | Short menu text, including starting classes |
 
 ## DS2
 
@@ -44,5 +70,4 @@ In later games, all messages are in subdirectories of msg, like msg\engus. Like 
 | menu | FDP_一行ヘルプ | Short description text, including starting class descriptions |
 | menu | イベントテキスト | In-game prompts and NPC menu text |
 | menu | 会話 | NPC dialogue |
-| menu | 地名 | Area names |
 | menu | 血文字 | Soapstone guidance messages |

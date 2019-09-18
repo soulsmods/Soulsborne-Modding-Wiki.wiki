@@ -1,0 +1,4 @@
+Below is an assorted list of tutorials on how to do various Souls modding related things. If you have a tutorial that you would like to add, feel free to ping a wiki contributor or a staff member on the modding discord server.
+
+## Beginner Tutorials
+* [Changing Starting Classes and Class Names/Descriptions in Dark Souls III](https://docs.google.com/document/d/1zk8E5H8k8B4Ja8-w3luqKtGOADxMp7aP-czkpc4YT00) **by GreenManalishi wa 4ProngedPlow**: This tutorial is a good introduction to basic Dark Souls III modding. It will show you how to use common modding tools like UXM, Yabber, and Yapped to unpack the game, customize game parameters, and edit game text.

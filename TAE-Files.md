@@ -19,7 +19,7 @@ Each character's ANIBND archive contains one or more TAE files which govern the 
 
 ## Tools
 
-[DS Anim Studio](https://github.com/Meowmaritus/DSAnimStudio) -- TAE editor for all Souls games and Sekiro.
+[DS Anim Studio](https://github.com/Meowmaritus/DSAnimStudio) –– TAE editor for all Souls games and Sekiro.
 
 [TAE-DX](https://github.com/Meowmaritus/TAE-DX) –– Editor for TAE files inside DS1/DSR ANIBND packages.
 

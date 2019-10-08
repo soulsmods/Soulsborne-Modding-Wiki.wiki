@@ -5,7 +5,7 @@ Event scripts should be distinguished from AI scripts, which control how other e
 _NOTE: There is a file named `common.evd` which appears to be an event script file like the `.emevd` files, but is not used in-game. It may be vestigial or could have some unknown purpose. The former seems more likely._
 
 ## Location
-Event script files and their associated documentation files are all stored in event/.  For each map, there is a corresponding event script that runs while that map is in the load queue. In addition, each map class (m10, m11, etc.) has a (usually empty) event script file that runs while any of its maps are in the load queue. Finally, there is common.emevd, which runs all the time and usually handles basic game interactions.
+Event script files and their associated documentation files are all stored in `event/`.  For each map, there is a corresponding event script that runs while that map is in the load queue. In addition, each map class (m10, m11, etc.) has a (usually empty) event script file that runs while any of its maps are in the load queue. Finally, there is `common.emevd`, which runs all the time and usually handles basic game interactions.
 
 ## Tools
 

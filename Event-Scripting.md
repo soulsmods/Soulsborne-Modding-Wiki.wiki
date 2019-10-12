@@ -10,7 +10,7 @@ Event script files and their associated documentation files are all stored in `e
 ## Tools
 
 **[DarkScript 3](https://github.com/AinTunez/DarkScript3/releases):**
-User-friendly EMEVD editor for Dark Souls, Bloodborne, and Dark Souls III.
+User-friendly EMEVD editor for Dark Souls, Bloodborne, Dark Souls III, and Sekiro.
 
 **[DSEventScriptTools](https://github.com/HotPocketRemix/DSEventScriptTools/releases):**
 Command line editing tools and documentation files for Dark Souls, Bloodborne, and Dark Souls III.

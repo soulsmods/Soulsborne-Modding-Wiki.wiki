@@ -17,6 +17,8 @@ Each character's ANIBND archive contains one or more TAE files which govern the 
   * playing additional animation layers (e.g. all of Gwyn's animations have events to play his clothes-blowing-in-wind animation layer)
   * **many more that we haven't even figured out yet!**
 
+TAE timing is done at 30fps, even in DSR. 
+
 ## Tools
 
 [DS Anim Studio](https://github.com/Meowmaritus/DSAnimStudio) –– TAE editor for all Souls games and Sekiro.

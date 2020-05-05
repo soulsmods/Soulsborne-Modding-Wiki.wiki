@@ -1,5 +1,2 @@
-A Ghidra shared repo for working on FROM Software games is available at `soulsborne-reversing.club`
-
-Message/DM me @metal-crow#7285 for access.  
-
-Feel free to add your own repos for non-included games, i'll make you an admin.
+Our wiki has moved! You can now find this page at:  
+http://soulsmodding.wikidot.com/tools:main#ghidra

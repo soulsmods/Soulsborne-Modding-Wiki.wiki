@@ -1,2 +1,2 @@
 Our wiki has moved! You can now find this page at:  
-http://soulsmodding.wikidot.com/params:itemlotparam
+http://soulsmodding.wikidot.com/param:itemlotparam

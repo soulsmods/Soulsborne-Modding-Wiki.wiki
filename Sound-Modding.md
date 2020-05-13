@@ -1,2 +1,2 @@
 Our wiki has moved! You can now find this page at:  
-http://soulsmodding.wikidot.com/topics:sound-modding
+http://soulsmodding.wikidot.com/topic:sound-modding

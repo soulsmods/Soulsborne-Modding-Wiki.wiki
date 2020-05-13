@@ -1,2 +1,2 @@
 Our wiki has moved! You can now find this page at:  
-http://soulsmodding.wikidot.com/formats:sl2
+http://soulsmodding.wikidot.com/format:sl2

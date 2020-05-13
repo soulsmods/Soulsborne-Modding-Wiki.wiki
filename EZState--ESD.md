@@ -1,2 +1,2 @@
 Our wiki has moved! You can now find this page at:  
-http://soulsmodding.wikidot.com/formats:esd
+http://soulsmodding.wikidot.com/format:esd
